@@ -570,7 +570,11 @@ def sendtogemini(inputpath):
         i = i.strip()
         if len(i) > 0:
             if i[0] == '@':
-                question.append(i[1:].strip())
+                i = i[1:].strip().lower()
+                if i[0] == 'q':
+                    question.append(i[1:].strip())
+                else:
+                    question.append(i)
     data = []
     for i in question:
         d = {}
