@@ -4,3 +4,7 @@ matplotlib
 numpy
 pandas
 python-doctr
+streamlit
+requests
+PyMuPDF
+fpdf
