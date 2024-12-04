@@ -8,3 +8,4 @@ streamlit
 requests
 PyMuPDF
 fpdf
+python-dotenv
