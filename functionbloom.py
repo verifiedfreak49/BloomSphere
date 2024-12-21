@@ -106,7 +106,7 @@ def get_bloom_taxonomy_scores(question: str) -> Dict[str, float]:
         return default_scores
     
     
-def generate_ai_response(api_key, assistant_context, user_query, role_description, response_instructions, bloom_taxonomy_weights, num_questions, question_length, include_numericals):
+def generate_ai_response(api_key, assistant_context, user_query, role_description, response_instructions, bloom_taxonomy_weights, num_questions, question_length, include_numericals, user_input):
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
         
@@ -123,6 +123,8 @@ def generate_ai_response(api_key, assistant_context, user_query, role_descriptio
         **Role**: {role_description}
 
         **Context**: {assistant_context}
+        
+        **User Query**: {user_input}
 
         **Instructions**: {response_instructions}
         Question Length Requirement: {length_guidelines[question_length]}
@@ -221,7 +223,7 @@ def generate_pdf(questions, filename="questions.pdf"):
         st.error(f"Error generating PDF: {e}")
         return None
 
-def process_pdf_and_generate_questions(pdf_source, uploaded_file, api_key, role_description, response_instructions, bloom_taxonomy_weights, num_questions, question_length, include_numericals):
+def process_pdf_and_generate_questions(pdf_source, uploaded_file, api_key, role_description, response_instructions, bloom_taxonomy_weights, num_questions, question_length, include_numericals, user_input):
     try:
 
         pdf_path = get_pdf_path(pdf_source, uploaded_file)
@@ -245,7 +247,8 @@ def process_pdf_and_generate_questions(pdf_source, uploaded_file, api_key, role_
             normalized_bloom_weights, 
             num_questions,
             question_length,
-            include_numericals
+            include_numericals,
+            user_input
         )
 
         # Clean up temporary PDF file
@@ -386,3 +389,5 @@ def sendtogemini(inputpath, question):
         d['score'] = predict_with_loaded_model(i)
         data.append(d)
     return data
+
+
