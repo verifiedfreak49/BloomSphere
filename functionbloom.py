@@ -203,7 +203,8 @@ def generate_pdf(questions, filename="questions.pdf"):
         pdf.add_page()
 
         # Set font
-        pdf.set_font("Arial", size=12)
+        pdf.add_font("ArialUnicode", "", "ArialUnicodeMS.ttf", uni=True)
+        pdf.set_font("ArialUnicode", size=12)
         
         # Add a title or heading
         pdf.cell(200, 10, txt="Generated Questions", ln=True, align="C")
