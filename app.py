@@ -185,7 +185,7 @@ def main():
         if 'pdf_source_type' not in st.session_state:
             st.session_state.pdf_source_type = "URL"
         if 'pdf_url' not in st.session_state:
-            st.session_state.pdf_url = "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf"
+            st.session_state.pdf_url = ""
         if 'uploaded_file' not in st.session_state:
             st.session_state.uploaded_file = None
         if 'questions' not in st.session_state:
@@ -213,6 +213,8 @@ def main():
                     type=['pdf'], 
                     key="pdf_file_upload"
             )
+            
+            st.session_state.user_input=st.text_area("Enter your query here", key="input", height=100)
 
             # Question Length Selection
             question_length = st.select_slider(
@@ -229,15 +231,15 @@ def main():
             col1, col2, col3 = st.columns(3)
 
             with col1:
-                knowledge = st.slider("Knowledge: Remembering information", 0, 100, 20, key='knowledge_slider')
-                application = st.slider("Application: Using abstractions in concrete situations", 0, 100, 20, key='application_slider')
+                knowledge = st.slider("Knowledge: Remembering", 0, 100, 20, key='knowledge_slider')
+                application = st.slider("Applying: Using abstractions in concrete situations", 0, 100, 20, key='application_slider')
 
             with col2:
-                comprehension = st.slider("Comprehension: Explaining the meaning of information", 0, 100, 20, key='comprehension_slider')
-                analysis = st.slider("Analysis: Breaking down a whole into component parts", 0, 100, 20, key='analysis_slider')
+                comprehension = st.slider("Understanding: Explaining the meaning of information", 0, 100, 20, key='comprehension_slider')
+                analysis = st.slider("Analyzing: Breaking down a whole into component parts", 0, 100, 20, key='analysis_slider')
 
             with col3:
-                synthesis = st.slider("Synthesis: Putting parts together to form a new and integrated whole", 0, 100, 10, key='synthesis_slider')
+                synthesis = st.slider("Creating: Putting parts together to form a new and integrated whole", 0, 100, 10, key='synthesis_slider')
                 evaluation = st.slider("Evaluation: Making and defending judgments based on internal evidence or external criteria", 0, 100, 10, key='evaluation_slider')
 
             # Collect the Bloom's Taxonomy weights
@@ -286,7 +288,8 @@ def main():
                         bloom_taxonomy_weights=normalized_bloom_weights, 
                         num_questions=num_questions,
                         question_length=question_length,
-                        include_numericals=st.session_state.include_numericals
+                        include_numericals=st.session_state.include_numericals,
+                        user_input=st.session_state.user_input
                     )
                     
         if st.session_state.questions:
